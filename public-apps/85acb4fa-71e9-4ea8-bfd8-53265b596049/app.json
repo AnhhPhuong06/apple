@@ -1,0 +1,23 @@
+{
+  "id": "85acb4fa-71e9-4ea8-bfd8-53265b596049",
+  "name": "NRO MOB",
+  "version": "1.0.0",
+  "buildVersion": "1.0.0",
+  "bundleId": "com.severance.mobile.yuhsGW",
+  "minimumIOS": "12.0",
+  "subtitle": "Ứng dụng dành cho iPhone & iPad",
+  "description": "",
+  "category": "Giải trí",
+  "developer": "AnhhPhuongg",
+  "icon": "sparkles",
+  "color": "blue",
+  "iconImage": "https://anhhphuong06.github.io/apple/files/85acb4fa-71e9-4ea8-bfd8-53265b596049/icon.png",
+  "screenshots": [],
+  "size": 36385032,
+  "releaseNotes": [],
+  "file": "https://anhhphuong06.github.io/apple/files/85acb4fa-71e9-4ea8-bfd8-53265b596049/app.ipa",
+  "manifestUrl": "https://anhhphuong06.github.io/apple/files/85acb4fa-71e9-4ea8-bfd8-53265b596049/manifest.plist",
+  "sample": false,
+  "generated": true,
+  "createdAt": 1797770250134
+}

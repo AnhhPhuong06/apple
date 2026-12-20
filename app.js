@@ -17,7 +17,10 @@ function showAppLoadError() {
   const params = new URLSearchParams(location.search);
   if(!params.has('job') && !params.has('app') && !params.has('demo'))return;
   const app=await window.AppDetails.resolve(params,catalog,async id=>{
-    const response=await fetch(`api/apps/${encodeURIComponent(id)}`,{cache:'no-store',signal:AbortSignal.timeout(15000)});
+    const endpoint=document.documentElement.dataset.pagesVersion
+      ? `files/${encodeURIComponent(id)}/app.json`
+      : `api/apps/${encodeURIComponent(id)}`;
+    const response=await fetch(endpoint,{cache:'no-store',signal:AbortSignal.timeout(15000)});
     if(!response.ok)throw new Error('App unavailable');
     return response.json();
   });

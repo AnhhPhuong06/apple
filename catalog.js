@@ -10,6 +10,8 @@
     top.append(image,set('span','catalog-category',app.category || 'Ứng dụng'));
     const info=set('div','catalog-card-info');info.append(set('span','',app.version?'Phiên bản '+app.version:'iOS'),set('span','',formatSize(app.size)));
     const link=set('a','catalog-card-link');link.href='index.html?job='+encodeURIComponent(app.id);link.setAttribute('aria-label','Xem ứng dụng '+app.name);link.append(set('span','','Xem ứng dụng'),set('span','','↗'));
+    const version=document.documentElement.dataset.pagesVersion;
+    if(version)link.href+='&v='+encodeURIComponent(version);
     element.append(top,set('h3','',app.name),set('p','',app.subtitle || app.developer || 'Dành cho iPhone & iPad'),info,link);return element;
   }
   function render() {

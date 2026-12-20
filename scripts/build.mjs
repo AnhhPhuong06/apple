@@ -25,6 +25,7 @@ for(const entry of entries) {
   if(record.id!==entry.name || !record.generated || !record.name || !/^https:\/\//.test(record.manifestUrl) || !/^https:\/\//.test(record.file))throw new Error('Invalid public app export.');
   if((await stat(path.join(from,'app.ipa'))).size!==record.size)throw new Error('Exported IPA size mismatch.');
   const to=path.join(output,'files',entry.name);await mkdir(to,{recursive:true});
+  await writeFile(path.join(to,'app.json'),JSON.stringify(record));
   for(const file of await readdir(from)) {
     if(file==='app.json')continue;
     if(!/^(app\.ipa|manifest\.plist|icon\.png|preview-[0-4]\.(png|jpg))$/.test(file))throw new Error(`Unexpected public file: ${file}`);
@@ -40,6 +41,9 @@ for(const page of ['catalog.html','index.html']) {
   const file=path.join(output,page);
   const html=await readFile(file,'utf8');
   if(!html.includes('src="apps.js"'))throw new Error(`Missing catalog script in ${page}`);
-  await writeFile(file,html.replace('src="apps.js"',`src="apps.js?v=${version}"`));
+  await writeFile(file,html.replace('src="apps.js"',`src="apps.js?v=${version}"`)
+    .replace('src="app.js"', 'src="app.js?v=2"')
+    .replace('src="catalog.js"', 'src="catalog.js?v=2"')
+    .replace('<html ',`<html data-pages-version="${version}" `));
 }
 console.log(`Static site prepared in ${output}`);

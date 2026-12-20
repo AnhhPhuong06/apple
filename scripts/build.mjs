@@ -1,4 +1,5 @@
 import {copyFile, cp, mkdir, readFile, writeFile, rm, lstat, readdir, stat} from 'node:fs/promises';
+import {createHash} from 'node:crypto';
 import path from 'node:path';
 import {fileURLToPath} from 'node:url';
 
@@ -33,4 +34,12 @@ for(const entry of entries) {
   exported.push(record);
 }
 if(exported.length)await writeFile(path.join(output,'apps.js'),'window.APP_CATALOG = '+JSON.stringify(exported.sort((a,b)=>(b.createdAt || 0)-(a.createdAt || 0) || a.name.localeCompare(b.name)),null,2)+';\n');
+// Give each catalog revision a distinct URL on both GitHub Pages entry points.
+const version=createHash('sha256').update(await readFile(path.join(output,'apps.js'))).digest('hex').slice(0,16);
+for(const page of ['catalog.html','index.html']) {
+  const file=path.join(output,page);
+  const html=await readFile(file,'utf8');
+  if(!html.includes('src="apps.js"'))throw new Error(`Missing catalog script in ${page}`);
+  await writeFile(file,html.replace('src="apps.js"',`src="apps.js?v=${version}"`));
+}
 console.log(`Static site prepared in ${output}`);

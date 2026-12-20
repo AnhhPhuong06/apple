@@ -1,0 +1,23 @@
+{
+  "id": "b612cf56-cafc-49a7-a338-1abab60e7b4d",
+  "name": "NRO OCEAN",
+  "version": "1.0.0",
+  "buildVersion": "1.0.0",
+  "bundleId": "com.severance.mobile.yuhsGW",
+  "minimumIOS": "15.0",
+  "subtitle": "Ứng dụng dành cho iPhone & iPad",
+  "description": "",
+  "category": "Giải trí",
+  "developer": "AnhhPhuongg",
+  "icon": "sparkles",
+  "color": "blue",
+  "iconImage": "https://anhhphuong06.github.io/apple/files/b612cf56-cafc-49a7-a338-1abab60e7b4d/icon.png",
+  "screenshots": [],
+  "size": 69848769,
+  "releaseNotes": [],
+  "file": "https://anhhphuong06.github.io/apple/files/b612cf56-cafc-49a7-a338-1abab60e7b4d/app.ipa",
+  "manifestUrl": "https://anhhphuong06.github.io/apple/files/b612cf56-cafc-49a7-a338-1abab60e7b4d/manifest.plist",
+  "sample": false,
+  "generated": true,
+  "createdAt": 1797769285913
+}
